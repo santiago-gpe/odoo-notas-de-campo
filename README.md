@@ -4,6 +4,8 @@ Cosas que aprendí trabajando con Odoo 16, 17 y 20 en operación real (soporte f
 
 > Todo aplica a Odoo estándar (Community/Enterprise). Si algo cambió en tu versión, se agradece un issue.
 
+**Casos resueltos, con síntoma, causa y cómo se comprobó:** [casos/](casos/README.md) (40 casos: API, permisos, inventario, POS, ventas y web, helpdesk, contabilidad, facturación electrónica Colombia, reportes).
+
 ## API (XML-RPC / JSON-RPC)
 
 - **Las opciones van en kwargs.** Pasar `{'fields': [...]}` como argumento posicional da `Invalid field 'fields'`, un error que no menciona la causa.
