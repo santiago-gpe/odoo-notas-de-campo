@@ -53,7 +53,7 @@ Casos reales de soporte con Odoo 17 (localización colombiana), contados como s�
 - `ERROR-DI2`: "Ya existe un comprobante con ese mismo tipo y número"
 - Documento soporte rechazado por "Validation error from DIAN"
 - "Procesar ahora" revienta con `Input is not proper UTF-8`
-- Miles de documentos sin transmitir "aunque hay automatización"
+- Documentos en `to_send` sin error: ¿cuál cron los envía?
 
 ## [Reportes, exportaciones y Studio](reportes.md)
 - El PDF de la cotización no muestra las secciones ni las notas

@@ -37,9 +37,9 @@ Facturas, notas y documentos soporte enviados con la localización colombiana (`
 **Cómo se comprobó:** comparando con documentos del mismo cliente y del mismo día que sí pasaron, y escaneando todos los textos del documento (líneas, producto, cliente, impuestos, forma de pago) en busca de caracteres no ASCII.
 **Qué hacer / qué no funcionó:** si aparece un carácter tipográfico en los datos, cambiarlo por ASCII y reintentar. Si el escaneo no encuentra nada, el byte roto viene del texto que genera el proveedor y hay que escalarle el caso.
 
-### Miles de documentos sin transmitir "aunque hay automatización"
+### Documentos en `to_send` sin error: ¿cuál cron los envía?
 **Versión:** Odoo 17
-**Síntoma:** muchos documentos en `to_send`, sin mensaje de error y sin XML generado, algunos de hace años.
-**Causa:** no les había tocado turno. El cron "Send invoices automatically" (`_cron_account_move_send`) es el envío asíncrono del asistente Enviar, no el de documentos electrónicos. El cron de documentos electrónicos ("EDI : Perform web services operations") estaba inactivo y nunca había corrido, con código antiguo y `job_count` bajo; el envío solo ocurría con el botón manual.
-**Cómo se comprobó:** `account.edi.document` por estado, `ir.cron` (activo, `lastcall`, `nextcall`, código) y el chatter de una muestra.
-**Qué hacer / qué no funcionó:** contar el atasco total antes de suponer que falta automatización. Activar el cron con un atasco grande puede mandar de golpe documentos fuera de la ventana de fechas y duplicados; se dejó como decisión de contabilidad. Otro dato: al publicar un documento se toma el consecutivo y volverlo a borrador no lo libera; eso deja huecos en la numeración. Una base de pruebas copiada de producción no transmite si las credenciales del proveedor no son válidas allí.
+**Síntoma:** documentos en estado `to_send`, sin mensaje de error y sin XML generado.
+**Causa:** el cron "Send invoices automatically" (`_cron_account_move_send`) es el envío asíncrono del asistente Enviar, no el de documentos electrónicos. Los documentos electrónicos los procesa el cron "EDI : Perform web services operations"; si está inactivo, el envío solo ocurre con el botón manual.
+**Cómo se comprobó:** `account.edi.document` por estado e `ir.cron` (activo, `lastcall`, `nextcall`, código).
+**Qué hacer / qué no funcionó:** revisar ese cron antes de suponer que falta automatización. Si hay documentos pendientes de tiempo atrás, activarlo los envía de golpe y pueden caer fuera de la ventana de fechas de la DIAN: contar los pendientes y decidir con contabilidad antes de activarlo. Una base de pruebas copiada de producción no transmite si las credenciales del proveedor no son válidas allí.

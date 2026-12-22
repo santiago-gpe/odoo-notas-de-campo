@@ -4,7 +4,7 @@ Pedidos web que dejan de llegar, disponibilidad que no cuadra, páginas y precio
 
 ### La tienda en línea dejó de generar pedidos, sin error visible para el equipo
 **Versión:** Odoo 17
-**Síntoma:** durante dos semanas no entró ningún pedido web (antes llegaban varios al día). El cliente veía un error del campo "Política de entrega" (`picking_policy`) al pagar.
+**Síntoma:** dejaron de entrar pedidos web. El cliente veía un error del campo "Política de entrega" (`picking_policy`) al pagar.
 **Causa:** se dejó vacío el valor por defecto (`ir.default`) de `sale.order.picking_policy` para la compañía, con la idea de obligar a los asesores a elegirlo. El campo es obligatorio en el modelo, y el carrito crea la orden sin pasar por el formulario.
 **Cómo se comprobó:** conteo de órdenes web por día antes y después del cambio, y reproduciendo el carrito en una base de pruebas.
 **Qué hacer / qué no funcionó:** restaurar el valor por defecto. Lo que no sirvió: quitar "obligatorio" con Studio (solo cambia la vista, no el modelo) y poner una condición en el `ir.default` (`condition` no acepta dominios; solo `campo=valor` sobre campos `change_default`, y solo aplica en el formulario). Cualquier cambio en valores por defecto de la venta se prueba también comprando en la tienda.
