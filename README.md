@@ -1,6 +1,6 @@
-# Odoo: notas de campo
+﻿# Odoo: notas de campo
 
-Cosas que aprendí trabajando con Odoo 16, 17 y 20 en operación real (soporte funcional, migraciones y localización colombiana) y que no siempre están claras en la documentación. Cada nota salió de un caso real y se verificó con datos.
+Cosas que aprendí trabajando con Odoo 16, 17 y 20 en soporte funcional y que no siempre están claras en la documentación. Cada nota se verificó con datos.
 
 > Todo aplica a Odoo estándar (Community/Enterprise). Si algo cambió en tu versión, se agradece un issue.
 

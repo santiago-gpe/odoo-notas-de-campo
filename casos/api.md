@@ -1,6 +1,6 @@
-# Casos: API (XML-RPC / JSON-RPC)
+﻿# Casos: API (XML-RPC / JSON-RPC)
 
-Problemas reales al consultar Odoo desde scripts externos, con lo que se comprobó y el camino que funcionó.
+Problemas al consultar Odoo desde scripts externos, con lo que se comprobó y el camino que funcionó.
 
 ### `search_read` falla siempre con `IndexError`, aunque el dominio esté vacío
 **Versión:** Odoo 17

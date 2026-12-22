@@ -1,6 +1,6 @@
-# Casos resueltos
+﻿# Casos resueltos
 
-Casos reales de soporte con Odoo 17 (localización colombiana), contados como síntoma → causa → cómo se comprobó → qué hacer. Si algo no se pudo confirmar, el caso lo dice.
+Casos de soporte en Odoo 17, contados como síntoma → causa → cómo se comprobó → qué hacer. Si algo no se pudo confirmar, el caso lo dice.
 
 ## [API (XML-RPC / JSON-RPC)](api.md)
 - `search_read` falla siempre con `IndexError`, aunque el dominio esté vacío
